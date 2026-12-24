@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0D17">
+  <meta name="description" content="Compete, connect, and find your next tournament on OlaMent.">
+  <title>OlaMent | Tournament Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="OlaMent home">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span>OLAMENT<small>TOURNAMENT NETWORK</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link is-active" type="button" data-action="discover">Discover</button>
+      <button class="nav-link" type="button" data-action="organizers">Organizers</button>
+      <button class="nav-link" type="button" data-action="dashboard">My dashboard</button>
+      <button class="nav-link" type="button" data-action="global-chat">Community chat</button>
+      <button class="nav-link" id="admin-nav" type="button" data-action="admin" hidden>Admin panel</button>
+    </nav>
+    <div class="account-slot" id="account-slot"></div>
+  </header>
+
+  <main class="shell">
+    <section id="discover-view">
+      <section class="arena-hero" aria-labelledby="hero-title">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1800&q=88" alt="Esports arena with players competing under stage lights" fetchpriority="high">
+        <div class="hero-grid-pattern" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="live-dot"></span> OLAMENT · TOURNAMENT NETWORK</p>
+          <h1 id="hero-title">Compete.<br>Connect.<br><em>Conquer.</em></h1>
+          <p class="intro-copy">Find your next tournament, meet your squad, and make every match count. Your arena starts here.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-action="discover">Explore tournaments <span aria-hidden="true">↗</span></button>
+            <div class="hero-guest-actions" id="hero-guest-actions">
+              <button class="button button-glass" type="button" data-action="show-auth" data-mode="register" data-role="player">Join as player</button>
+              <button class="hero-organizer-link" type="button" data-action="show-auth" data-mode="register" data-role="organizer">Become an organizer <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="intro-action" id="organizer-action"></div>
+          </div>
+        </div>
+        <aside class="hero-side-card" aria-label="OlaMent tournament community">
+          <div class="hero-card-orbit" aria-hidden="true"></div>
+          <span class="hero-card-kicker"><span class="live-dot"></span> THE ARENA IS OPEN</span>
+          <div class="hero-emblem" aria-hidden="true"><span>O</span></div>
+          <div class="hero-side-caption"><strong>Your next match starts here.</strong><span>Discover events. Find your people.</span></div>
+          <span class="hero-card-index" aria-hidden="true">PLAY · COMPETE · REPEAT</span>
+        </aside>
+      </section>
+
+      <section class="popular-section" aria-labelledby="popular-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">PICK YOUR ARENA</p><h2 id="popular-heading">Popular games</h2></div>
+          <span class="section-aside">Find a community around your game</span>
+        </div>
+        <div class="popular-games">
+          <button type="button" class="game-chip" data-action="popular-game" data-game="Valorant" aria-pressed="false"><span class="game-chip-mark">V</span><span>Valorant</span><span class="game-chip-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="game-chip" data-action="popular-game" data-game="League of Legends" aria-pressed="false"><span class="game-chip-mark">L</span><span>League of Legends</span><span class="game-chip-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="game-chip" data-action="popular-game" data-game="Rocket League" aria-pressed="false"><span class="game-chip-mark">R</span><span>Rocket League</span><span class="game-chip-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="game-chip" data-action="popular-game" data-game="Counter-Strike 2" aria-pressed="false"><span class="game-chip-mark">C</span><span>Counter-Strike 2</span><span class="game-chip-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="game-chip" data-action="popular-game" data-game="Fortnite" aria-pressed="false"><span class="game-chip-mark">F</span><span>Fortnite</span><span class="game-chip-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="game-chip" data-action="popular-game" data-game="Apex Legends" aria-pressed="false"><span class="game-chip-mark">A</span><span>Apex Legends</span><span class="game-chip-arrow" aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <div class="board-heading">
+        <div>
+          <p class="eyebrow">THE MATCHUP BOARD</p>
+          <h2>Featured tournaments <span id="result-count" class="result-count"></span></h2>
+        </div>
+        <span class="board-note"><span class="live-dot"></span> Open for registration</span>
+      </div>
+      <div class="filters" role="search">
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" aria-label="Search tournaments by title, game, organizer, or location" placeholder="Search games, events, or places" autocomplete="off">
+        </label>
+        <label class="filter-field">
+          <span class="sr-only">Filter by game</span>
+          <select id="game-filter">
+            <option value="">All games</option>
+            <option>Valorant</option>
+            <option>League of Legends</option>
+            <option>Rocket League</option>
+            <option>Counter-Strike 2</option>
+            <option>Fortnite</option>
+            <option>Apex Legends</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span class="sr-only">Filter by format</span>
+          <select id="mode-filter">
+            <option value="">Any format</option>
+            <option>Online</option>
+            <option>In person</option>
+          </select>
+        </label>
+        <label class="filter-field">
+          <span class="sr-only">Filter by skill level</span>
+          <select id="skill-filter">
+            <option value="">All skill levels</option>
+            <option>Open</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </label>
+        <button class="clear-filters" type="button" data-action="clear-filters">Clear filters</button>
+      </div>
+      <div class="tournament-grid" id="tournament-list" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-mark" aria-hidden="true">⌕</span>
+        <h3>No tournaments found</h3>
+        <p>Try a different search, or check back when organizers post their next event.</p>
+        <button class="button button-outline" type="button" data-action="clear-filters">Reset search</button>
+      </div>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">YOUR OLAMENT</p>
+          <h1 id="dashboard-title">My dashboard</h1>
+          <p class="intro-copy" id="dashboard-copy"></p>
+        </div>
+        <button class="button button-outline" type="button" data-action="discover">Back to discovery</button>
+      </div>
+      <div id="dashboard-content" class="dashboard-content" aria-live="polite"></div>
+    </section>
+
+    <section id="organizers-view" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">TOURNAMENT COMMUNITY</p>
+          <h1>Organizers</h1>
+          <p class="intro-copy">Explore organizer profiles and tournaments, past and upcoming.</p>
+        </div>
+        <button class="button button-outline" type="button" data-action="discover">Back to discovery</button>
+      </div>
+      <div class="organizer-grid" id="organizer-list" aria-live="polite"></div>
+      <div class="empty-state" id="organizer-empty-state" hidden>
+        <h3>No organizers yet</h3>
+        <p>Organizer profiles will appear here when someone creates an organizer account.</p>
+      </div>
+    </section>
+
+    <section id="global-chat-view" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow">PLAYER COMMUNITY</p>
+          <h1>Global chat</h1>
+          <p class="intro-copy">Messages are public. Share only information you are comfortable showing to everyone.</p>
+        </div>
+        <button class="button button-outline" type="button" data-action="discover">Back to discovery</button>
+      </div>
+      <section class="chat-panel" aria-label="Global chat">
+        <div class="chat-panel-heading">
+          <h2>Community messages</h2>
+          <button class="button button-outline button-small" type="button" data-action="refresh-global-chat">Refresh</button>
+        </div>
+        <div class="chat-messages" id="global-chat-messages" aria-live="polite"></div>
+        <form id="global-chat-form" class="chat-compose" hidden>
+          <label class="form-label">Message or game link<textarea name="body" maxlength="1000" rows="3" required placeholder="Share a message or link with the community"></textarea></label>
+          <button class="button button-primary" type="submit">Send message</button>
+        </form>
+        <p id="global-chat-signin" class="chat-signin" hidden><button class="text-button" type="button" data-action="show-auth" data-mode="login">Sign in</button> to post. Anyone can read the chat.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-small" href="/">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span>OLAMENT<small>PLAY WELL TOGETHER</small></span>
+    </a>
+    <span>Find a bracket. Find your people.</span>
+    <span class="footer-year">OLAMENT NETWORK</span>
+  </footer>
+
+  <dialog class="dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button>
+    <p class="eyebrow">JOIN THE NETWORK</p>
+    <h2 id="auth-title">Welcome to OlaMent</h2>
+    <p class="dialog-copy" id="auth-copy">Sign in to find your next matchup.</p>
+    <form id="auth-form">
+      <div id="register-fields" hidden>
+        <label class="form-label">Display name<input name="display_name" maxlength="80" autocomplete="name" required></label>
+        <label class="form-label">I’m here as
+          <select name="role" id="account-role">
+            <option value="player">Player</option>
+            <option value="organizer">Organizer</option>
+          </select>
+        </label>
+        <div id="player-fields" class="form-pair">
+          <label class="form-label">Player tag<input name="handle" maxlength="40" placeholder="Optional"></label>
+          <label class="form-label">Region<input name="region" maxlength="80" placeholder="City or region"></label>
+        </div>
+        <label class="form-label" id="organization-field" hidden>Organization<input name="organization" maxlength="100" placeholder="Team, venue, or community"></label>
+      </div>
+      <label class="form-label">Email<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+      <label class="form-label">Password
+        <span class="password-control"><input name="password" type="password" minlength="8" autocomplete="current-password" required><button class="password-toggle" type="button" data-action="toggle-password" aria-label="Show password" aria-pressed="false">Show</button></span>
+      </label>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+      <button class="button button-primary button-wide" id="auth-submit" type="submit">Sign in</button>
+    </form>
+    <p class="switch-copy"><span id="switch-question">New to OlaMent?</span> <button class="text-button" type="button" data-action="toggle-auth-mode" id="auth-switch">Create an account</button></p>
+  </dialog>
+
+  <dialog class="dialog dialog-wide" id="create-dialog" aria-labelledby="create-title">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button>
+    <p class="eyebrow">ORGANIZER STUDIO</p>
+    <h2 id="create-title">Post a tournament</h2>
+    <p class="dialog-copy" id="create-copy">Set the details. Players can request a spot and you choose the lineup.</p>
+    <form id="create-form" class="create-form">
+      <label class="form-label">Tournament name<input name="title" maxlength="100" placeholder="Friday Night Open" required></label>
+      <div class="form-pair">
+        <label class="form-label">Game<input name="game" maxlength="60" placeholder="Rocket League" required></label>
+        <label class="form-label">Platform<input name="platform" maxlength="60" placeholder="PC, PlayStation, Xbox" required></label>
+      </div>
+      <div class="form-pair">
+        <label class="form-label">Format<select name="play_mode"><option>Online</option><option>In person</option></select></label>
+        <label class="form-label">Skill level<select name="skill_level"><option>Open</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+      </div>
+      <div class="form-pair">
+        <label class="form-label">Start date and time<input name="starts_at" type="datetime-local" required></label>
+        <label class="form-label">Player limit<input name="capacity" type="number" min="2" max="256" value="16" required></label>
+      </div>
+      <label class="form-label">Location <span class="optional-label">(online link or venue)</span><input name="location" maxlength="120" placeholder="Online / Seattle, WA"></label>
+      <label class="form-label">About the event<textarea name="description" maxlength="1200" rows="3" placeholder="Rules, entry details, and anything players should know"></textarea></label>
+      <fieldset id="tournament-payment-fields" class="tournament-payment-fields">
+        <legend>Admin publishing fee</legend>
+        <p id="tournament-payment-copy">Loading OlaMent admin payment details…</p>
+        <a id="tournament-payment-link" class="button button-outline button-small" href="#" target="_blank" rel="noopener noreferrer" hidden>Pay admin via UPI</a>
+        <label class="form-label">UPI transaction reference<input name="transaction_reference" maxlength="120" required placeholder="Enter the UPI transaction ID"></label>
+        <label class="form-label">Payment proof link <span class="optional-label">(optional)</span><input name="proof_url" type="url" maxlength="500" placeholder="https://..."></label>
+        <p class="payment-note">Your tournament will stay private until an OlaMent admin approves this payment.</p>
+      </fieldset>
+      <label class="form-label">Entry fee <span class="optional-label">(optional, include currency)</span><input name="entry_fee" maxlength="60" placeholder="e.g. $10 USD or 500 INR"></label>
+      <label class="form-label">Payment link <span class="optional-label">(optional, web or UPI)</span><input name="payment_url" type="text" inputmode="url" maxlength="500" placeholder="https://... or upi://pay?..."></label>
+      <label class="form-label">Payment instructions <span class="optional-label">(required if charging without a link)</span><textarea name="payment_instructions" maxlength="1000" rows="2" placeholder="How and when players should pay"></textarea></label>
+      <label class="form-label">Livestream link <span class="optional-label">(optional, http or https)</span><input name="stream_url" type="url" maxlength="500" placeholder="YouTube, Twitch, or another stream URL"></label>
+      <p class="form-error" id="create-error" role="alert" hidden></p>
+      <button class="button button-primary button-wide" id="create-submit" type="submit">Publish tournament</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog-wide" id="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button>
+    <div id="detail-content"></div>
+  </dialog>
+
+  <dialog class="dialog" id="player-dialog" aria-labelledby="player-dialog-title">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button>
+    <p class="eyebrow">PLAYER PROFILE</p>
+    <h2 id="player-dialog-title">Player details</h2>
+    <div id="player-dialog-content"></div>
+  </dialog>
+
+  <dialog class="dialog dialog-wide" id="conversation-dialog" aria-labelledby="conversation-title">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button>
+    <p class="eyebrow">PRIVATE MESSAGE</p>
+    <h2 id="conversation-title">Conversation</h2>
+    <p class="dialog-copy" id="conversation-copy"></p>
+    <div class="chat-panel-heading"><h3>Messages</h3><button class="button button-outline button-small" type="button" data-action="refresh-conversation">Refresh</button></div>
+    <div class="chat-messages conversation-messages" id="conversation-messages" aria-live="polite"></div>
+    <form id="conversation-form" class="chat-compose">
+      <label class="form-label">Message or game link<textarea name="body" maxlength="1000" rows="3" required placeholder="Write a private message"></textarea></label>
+      <button class="button button-primary" type="submit">Send message</button>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog-wide" id="organizer-profile-dialog" aria-labelledby="organizer-profile-title">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close">×</button>
+    <p class="eyebrow">ORGANIZER PROFILE</p>
+    <h2 id="organizer-profile-title">Organizer</h2>
+    <p class="dialog-copy" id="organizer-profile-organization"></p>
+    <div id="organizer-profile-tournaments" class="organizer-profile-tournaments"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
